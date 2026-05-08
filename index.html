@@ -9,19 +9,256 @@
   <meta property="og:description" content="Reliable regular cleaning, deep cleaning and rental handover cleaning with insured cleaners, clear quotes and friendly communication." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/images/cleaner-wiping-table-hero.webp" />
+  <style>
+    :root {
+      --ink: #17322d;
+      --soft-ink: #40524d;
+      --porcelain: #f8f5ef;
+      --warm-white: #fffdf8;
+      --sage: #dce9df;
+      --mint: #98cdb7;
+      --deep-green: #1d5c4d;
+      --deep-green-2: #16463c;
+      --sun: #f4cf79;
+      --line: #d9ded7;
+      --muted: #6d7974;
+      --line-rgb: 217, 222, 215;
+      --shadow-rgb: 23, 50, 45;
+      --accent-glow-rgb: 152, 205, 183;
+      --button-shadow-rgb: 29, 92, 77;
+      --hero-orb-rgb: 220, 233, 223;
+      --hero-orb-opacity: 0.58;
+      --shadow: 0 28px 80px rgba(var(--shadow-rgb), 0.13);
+      --radius-pill: 999px;
+      --container: min(1180px, calc(100% - 40px));
+      --font-heading: Georgia, serif;
+      --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --text-xs: 0.694rem;
+      --text-sm: 0.833rem;
+      --text-base: 1rem;
+      --text-lg: 1.2rem;
+      --text-xl: 1.44rem;
+      --text-2xl: 1.728rem;
+      --text-3xl: 2.074rem;
+      --text-4xl: 2.488rem;
+      --text-5xl: 2.986rem;
+      --text-6xl: 3.583rem;
+      --text-7xl: 4.3rem;
+      --text-8xl: 5.16rem;
+      --space-3xs: 0.25rem;
+      --space-2xs: 0.313rem;
+      --space-xs: 0.391rem;
+      --space-sm: 0.488rem;
+      --space-md: 0.61rem;
+      --space-lg: 0.763rem;
+      --space-xl: 0.954rem;
+      --space-2xl: 1.192rem;
+      --space-3xl: 1.49rem;
+      --space-4xl: 1.863rem;
+      --space-5xl: 2.328rem;
+      --space-6xl: 2.91rem;
+      --space-7xl: 3.638rem;
+      --space-8xl: 4.547rem;
+      --space-9xl: 5.684rem;
+      --space-10xl: 7.105rem;
+      --space-11xl: 8.882rem;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--ink);
+      background: radial-gradient(circle at 8% 12%, rgba(244, 207, 121, 0.18), transparent 26rem), radial-gradient(circle at 90% 6%, rgba(var(--accent-glow-rgb), 0.2), transparent 28rem), var(--porcelain);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img, picture { display: block; }
+    img { max-width: 100%; }
+    a { color: inherit; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: var(--font-heading); line-height: var(--heading-line-height, 1.02); font-weight: var(--heading-weight, 650); color: var(--ink); }
+    h1 { font-size: calc(clamp(var(--text-4xl), 5.32vw, var(--text-8xl)) * var(--heading-scale, 1)); font-weight: var(--h1-weight, var(--heading-weight, 650)); max-width: 850px; margin-bottom: var(--space-4xl); }
+    h2 { font-size: calc(clamp(var(--text-3xl), 3.91vw, var(--text-7xl)) * var(--heading-scale, 1)); margin-bottom: var(--space-3xl); }
+    h3 { font-size: calc(clamp(var(--text-xl), 2vw, var(--text-3xl)) * var(--heading-scale, 1)); margin-bottom: var(--space-lg); }
+    .site-header-wrap { position: sticky; top: var(--space-xl); z-index: 50; padding: var(--space-xl) 0 0; }
+    .site-header { width: var(--container); margin-inline: auto; padding: var(--space-lg) var(--space-xl) var(--space-lg) var(--space-2xl); background: rgba(255, 253, 248, 0.86); border: 1px solid rgba(var(--line-rgb), 0.92); border-radius: var(--radius-pill); box-shadow: 0 16px 60px rgba(var(--shadow-rgb), 0.08); backdrop-filter: blur(18px); display: flex; align-items: center; justify-content: space-between; gap: var(--space-3xl); }
+    .brand { display: inline-flex; align-items: center; gap: var(--space-lg); color: var(--ink); text-decoration: none; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+    .brand-mark { width: 41px; height: 41px; flex: 0 0 auto; }
+    .main-nav { display: flex; align-items: center; gap: var(--space-4xl); color: var(--soft-ink); font-size: var(--text-base); font-weight: 700; }
+    .main-nav a { text-decoration: none; }
+    .button, .button-secondary, button.button { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 var(--space-3xl); border-radius: var(--radius-pill); text-decoration: none; font-weight: 800; border: 1px solid transparent; cursor: pointer; }
+    .button { background: var(--deep-green); color: #fff; box-shadow: 0 14px 32px rgba(var(--button-shadow-rgb), 0.22); }
+    .button-secondary { background: rgba(255, 253, 248, 0.78); color: var(--ink); border-color: var(--line); }
+    .menu-toggle { display: none; align-items: center; justify-content: center; width: 45px; height: 45px; border-radius: 50%; border: 1px solid var(--line); background: var(--warm-white); color: var(--ink); cursor: pointer; }
+    .menu-toggle span, .menu-toggle span::before, .menu-toggle span::after { display: block; width: 18px; height: 2px; border-radius: 2px; background: currentColor; position: relative; }
+    .menu-toggle span::before, .menu-toggle span::after { content: ""; position: absolute; left: 0; }
+    .menu-toggle span::before { top: -6px; }
+    .menu-toggle span::after { top: 6px; }
+    .hero { width: var(--container); margin-inline: auto; padding: clamp(var(--space-8xl), 9vw, var(--space-11xl)) 0 clamp(var(--space-7xl), 8vw, var(--space-10xl)); display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(360px, 0.92fr); gap: clamp(var(--space-6xl), 6vw, var(--space-9xl)); align-items: center; position: relative; }
+    .hero-intro { max-width: 650px; color: var(--soft-ink); font-size: calc(clamp(var(--text-lg), 1.35vw, var(--text-xl)) * 0.9); }
+    .hero-actions, .mini-proof { display: flex; flex-wrap: wrap; gap: var(--space-xl); }
+    .hero-actions { align-items: center; margin-top: var(--space-5xl); }
+    .mini-proof { margin-top: var(--space-5xl); gap: var(--space-3xl); }
+    .mini-proof span { display: inline-flex; align-items: center; gap: var(--space-sm); padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--soft-ink); font-size: var(--text-sm); font-weight: 750; }
+    .mini-proof span::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px rgba(var(--accent-glow-rgb), 0.16); }
+    .hero-visual { position: relative; min-height: 620px; }
+    .hero-photo-frame { position: absolute; inset: 0 0 0 54px; border-radius: 42px; overflow: hidden; box-shadow: var(--shadow); background: var(--sage); }
+    .hero-photo-frame picture, .hero-photo-frame img { width: 100%; height: 100%; }
+    .hero-photo-frame img { object-fit: cover; }
+    .hero-stat-card { position: absolute; left: 0; bottom: 44px; width: min(290px, 72%); padding: var(--space-3xl); border-radius: 28px; background: rgba(255, 253, 248, 0.92); border: 1px solid rgba(var(--line-rgb), 0.95); box-shadow: 0 24px 64px rgba(var(--shadow-rgb), 0.16); }
+    .hero-stat-card strong { display: block; font-family: var(--font-heading); font-size: calc(var(--text-4xl) * var(--heading-scale, 1)); line-height: 1; margin-bottom: var(--space-sm); }
+    .hero-stat-card span { color: var(--soft-ink); font-weight: 600; }
+    .vertical-note { position: absolute; right: -54px; top: 70px; writing-mode: vertical-rl; transform: rotate(180deg); color: var(--muted); font-size: var(--text-sm); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; }
+    .insured-badge { position: absolute; right: var(--space-3xl); bottom: var(--space-3xl); z-index: 2; width: 104px; height: 104px; border-radius: 50%; background: var(--sun); color: var(--ink); box-shadow: 0 18px 54px rgba(244, 207, 121, 0.38); display: grid; place-items: center; align-content: center; gap: var(--space-xs); text-align: center; text-transform: uppercase; font-size: var(--text-xs); font-weight: 900; line-height: 1.12; letter-spacing: 0.08em; }
+    .insured-badge svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .hero--image-left { grid-template-columns: minmax(360px, 0.92fr) minmax(0, 1.08fr); }
+    .hero--image-left .hero-visual { order: -1; }
+    .hero--image-left .hero-photo-frame { inset: 0 54px 0 0; }
+    .hero--image-left .hero-stat-card { left: auto; right: 0; }
+    .hero--image-left .vertical-note { right: auto; left: -54px; }
+    .component-preview-switcher { position: fixed; top: 50%; right: 0; transform: translateY(-50%); z-index: 80; display: grid; gap: var(--space-lg); padding: var(--space-md); border: 1px solid rgba(var(--line-rgb), 0.92); border-right: 0; border-radius: 18px 0 0 18px; background: rgba(255, 253, 248, 0.9); box-shadow: 0 18px 54px rgba(var(--shadow-rgb), 0.14); backdrop-filter: blur(16px); transition: transform 220ms ease; }
+    .component-preview-switcher.is-collapsed { transform: translate(calc(100% - 42px), -50%); }
+    .component-preview-toggle { position: absolute; left: -34px; top: 14px; width: 34px; height: 44px; display: grid; place-items: center; border: 1px solid rgba(var(--line-rgb), 0.92); border-right: 0; border-radius: 14px 0 0 14px; background: rgba(255, 253, 248, 0.95); color: var(--deep-green); box-shadow: 0 12px 34px rgba(var(--shadow-rgb), 0.12); font: inherit; font-size: var(--text-base); font-weight: 900; cursor: pointer; }
+    .component-preview-toggle::before { content: ">"; }
+    .component-preview-switcher.is-collapsed .component-preview-toggle::before { content: "<"; }
+    .component-preview-group { display: grid; grid-template-columns: 66px 1fr; align-items: center; gap: var(--space-sm); }
+    .component-preview-label { color: var(--muted); font-size: var(--text-xs); font-weight: 800; letter-spacing: 0.08em; line-height: 1; padding: 0 var(--space-sm) var(--space-3xs); text-transform: uppercase; }
+    .component-preview-options { display: flex; gap: var(--space-2xs); justify-content: flex-end; }
+    .component-preview-switcher button { width: 34px; height: 34px; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--soft-ink); font: inherit; font-size: var(--text-sm); font-weight: 900; cursor: pointer; }
+    .component-preview-switcher button[aria-pressed="true"] { background: var(--deep-green); border-color: var(--deep-green); color: #fff; }
+    .component-preview-switcher .component-preview-save { width: auto; min-width: 76px; padding: 0 var(--space-xl); border-radius: var(--radius-pill); background: var(--deep-green); border-color: var(--deep-green); color: #fff; }
+    .component-preview-switcher .component-preview-save.is-saved { background: var(--deep-green-2); border-color: var(--deep-green-2); }
+    body[data-theme="coastal"] {
+      --ink: #123247;
+      --soft-ink: #496372;
+      --porcelain: #f3f8fb;
+      --warm-white: #ffffff;
+      --sage: #dceef7;
+      --mint: #94cdec;
+      --deep-green: #126fa8;
+      --deep-green-2: #0b4f7b;
+      --sun: #f2c96d;
+      --line: #d5e4ec;
+      --muted: #6b7f89;
+      --line-rgb: 213, 228, 236;
+      --shadow-rgb: 18, 50, 71;
+      --accent-glow-rgb: 148, 205, 236;
+      --button-shadow-rgb: 18, 111, 168;
+      --hero-orb-rgb: 18, 111, 168;
+      --hero-orb-opacity: 0.13;
+      --shadow: 0 28px 80px rgba(18, 50, 71, 0.13);
+    }
+    body[data-theme="premium"] {
+      --ink: #332127;
+      --soft-ink: #6a555b;
+      --porcelain: #f8f1ee;
+      --warm-white: #fffaf7;
+      --sage: #eadbd8;
+      --mint: #d9b9b1;
+      --deep-green: #8a2944;
+      --deep-green-2: #641b31;
+      --sun: #d7ad72;
+      --line: #e4d4d1;
+      --muted: #80666d;
+      --line-rgb: 228, 212, 209;
+      --shadow-rgb: 51, 33, 39;
+      --accent-glow-rgb: 138, 41, 68;
+      --button-shadow-rgb: 138, 41, 68;
+      --hero-orb-rgb: 138, 41, 68;
+      --hero-orb-opacity: 0.12;
+      --shadow: 0 28px 80px rgba(51, 33, 39, 0.14);
+    }
+    body[data-heading-font="classic"] {
+      --font-heading: "Fraunces", Georgia, serif;
+      --heading-weight: 500;
+      --h1-weight: 500;
+    }
+    body[data-heading-font="elegant"] {
+      --font-heading: "Cormorant Garamond", Georgia, serif;
+    }
+    body[data-heading-font="modern"] {
+      --font-heading: "Plus Jakarta Sans", system-ui, sans-serif;
+      --heading-weight: 600;
+      --heading-scale: 0.8;
+    }
+    body[data-heading-font="libre"] {
+      --font-heading: "Libre Baskerville", Georgia, serif;
+      --heading-weight: 400;
+      --h1-weight: 400;
+      --heading-scale: 0.8;
+      --heading-line-height: 1.142;
+    }
+    body[data-heading-font="instrument"] {
+      --font-heading: "Lora", Georgia, serif;
+      --heading-weight: 400;
+      --h1-weight: 400;
+      --heading-scale: 0.8;
+    }
+    .services-showcase { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(420px, 1.18fr); gap: clamp(var(--space-5xl), 6vw, var(--space-9xl)); align-items: center; }
+    .services-showcase-copy .button { margin-top: var(--space-4xl); }
+    .services-showcase-panel { position: relative; min-height: 560px; }
+    .services-showcase-panel > picture { position: absolute; inset: 0 0 74px 88px; border-radius: 36px; overflow: hidden; box-shadow: var(--shadow); background: var(--sage); }
+    .services-showcase-panel > picture img { width: 100%; height: 100%; object-fit: cover; }
+    .service-list-card { position: absolute; left: 0; bottom: 0; width: min(510px, 84%); display: grid; gap: 0; overflow: hidden; border: 1px solid rgba(var(--line-rgb), 0.95); border-radius: 28px; background: rgba(255, 253, 248, 0.94); box-shadow: 0 24px 64px rgba(var(--shadow-rgb), 0.15); }
+    .service-list-card article { display: grid; grid-template-columns: 46px 1fr; gap: var(--space-xl); padding: var(--space-3xl); border-bottom: 1px solid var(--line); }
+    .service-list-card article:last-child { border-bottom: 0; }
+    .service-list-card span { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--sage); color: var(--deep-green); font-weight: 900; font-size: var(--text-sm); }
+    .service-list-card h3 { font-size: var(--text-lg); margin-bottom: var(--space-xs); }
+    .service-list-card p { margin-bottom: 0; color: var(--soft-ink); }
+    .approach-feature-wrap { display: grid; grid-template-columns: minmax(0, 0.86fr) minmax(420px, 1.14fr); gap: clamp(var(--space-5xl), 6vw, var(--space-9xl)); align-items: center; }
+    .approach-feature-copy .button { margin-top: var(--space-4xl); }
+    .approach-feature-board { position: relative; min-height: 610px; }
+    .approach-feature-board > picture { position: absolute; inset: 0 76px 120px 0; overflow: hidden; border-radius: 38px; background: var(--sage); box-shadow: var(--shadow); }
+    .approach-feature-board > picture img { width: 100%; height: 100%; object-fit: cover; }
+    .approach-promise-grid { position: absolute; right: 0; bottom: 0; width: min(620px, 88%); display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; overflow: hidden; border: 1px solid rgba(var(--line-rgb), 0.95); border-radius: 28px; background: var(--line); box-shadow: 0 24px 64px rgba(var(--shadow-rgb), 0.14); }
+    .approach-promise-grid article { padding: var(--space-3xl); background: rgba(255, 253, 248, 0.95); }
+    .approach-promise-grid span { display: inline-flex; margin-bottom: var(--space-2xl); color: var(--deep-green); font-size: var(--text-sm); font-weight: 900; letter-spacing: 0.08em; }
+    .approach-promise-grid h3 { font-size: var(--text-lg); margin-bottom: var(--space-md); }
+    .approach-promise-grid p { margin-bottom: 0; color: var(--soft-ink); font-size: var(--text-base); }
+    .process-timeline { display: grid; grid-template-columns: minmax(0, 0.78fr) minmax(440px, 1.22fr); gap: clamp(var(--space-5xl), 6vw, var(--space-9xl)); align-items: start; }
+    .process-timeline-intro { position: sticky; top: 132px; }
+    .process-timeline-list { display: grid; gap: var(--space-xl); }
+    .process-timeline-list article { display: grid; grid-template-columns: 58px 1fr; gap: var(--space-2xl); padding: var(--space-3xl); border: 1px solid var(--line); border-radius: 28px; background: rgba(255, 253, 248, 0.82); box-shadow: 0 18px 54px rgba(var(--shadow-rgb), 0.08); }
+    .process-timeline-list span { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--sun); color: var(--ink); font-size: var(--text-sm); font-weight: 900; }
+    .process-timeline-list h3 { font-size: var(--text-xl); margin-bottom: var(--space-sm); }
+    .process-timeline-list p { margin-bottom: 0; color: var(--soft-ink); }
+    .reviews-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2xl); }
+    .reviews-row article { min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; padding: var(--space-4xl); border: 1px solid var(--line); border-radius: 30px; background: rgba(255, 253, 248, 0.86); box-shadow: 0 20px 58px rgba(var(--shadow-rgb), 0.1); }
+    .reviews-row strong { font-family: var(--font-heading); font-size: var(--text-5xl); line-height: 1; color: var(--deep-green); }
+    .reviews-row p { margin: var(--space-5xl) 0 var(--space-3xl); color: var(--ink); font-size: var(--text-lg); font-weight: 650; }
+    .reviews-row span { color: var(--soft-ink); font-weight: 800; }
+    .faq-item button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2xl); padding: 0; border: 0; background: transparent; color: var(--ink); font: inherit; font-family: var(--font-heading); font-size: var(--text-xl); line-height: 1.12; font-weight: var(--heading-weight, 650); text-align: left; cursor: pointer; }
+    .faq-item button::after { content: "+"; width: 34px; height: 34px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 50%; background: var(--sage); color: var(--deep-green); font-family: var(--font-body); font-size: var(--text-lg); font-weight: 900; }
+    .faq-item button[aria-expanded="true"]::after { content: "-"; background: var(--deep-green); color: #fff; }
+    .faq-answer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 220ms ease; }
+    .faq-answer > p { overflow: hidden; margin: 0; color: var(--soft-ink); }
+    .faq-item:has(button[aria-expanded="true"]) .faq-answer, .faq-item.is-open .faq-answer { grid-template-rows: 1fr; margin-top: var(--space-xl); }
+    .faq-split { display: grid; grid-template-columns: minmax(0, 0.78fr) minmax(440px, 1.22fr); gap: clamp(var(--space-5xl), 6vw, var(--space-9xl)); align-items: start; }
+    .faq-split-copy .button { margin-top: var(--space-4xl); }
+    .faq-accordion { display: grid; gap: var(--space-lg); }
+    .faq-accordion .faq-item { padding: var(--space-3xl); border: 1px solid var(--line); border-radius: 24px; background: rgba(255, 253, 248, 0.86); box-shadow: 0 18px 54px rgba(var(--shadow-rgb), 0.08); }
+    @media (max-width: 1080px) { .hero, .services-showcase, .approach-feature-wrap, .process-timeline, .faq-split { grid-template-columns: 1fr; } .hero-visual { min-height: 560px; max-width: 680px; } .services-showcase-panel, .approach-feature-board { max-width: 760px; } .process-timeline-intro { position: static; } .reviews-row { grid-template-columns: 1fr; } }
+    @media (max-width: 1080px) { .hero--image-left .hero-visual { order: 0; } }
+    @media (max-width: 820px) { :root { --container: min(100% - 28px, 1180px); } h1 { font-size: calc(clamp(var(--text-3xl), 10.5vw, var(--text-6xl)) * var(--heading-scale, 1)); } .site-header { border-radius: 28px; } .main-nav { position: fixed; inset: 92px 14px auto; display: grid; gap: var(--space-3xs); padding: var(--space-2xl); border-radius: 24px; background: var(--warm-white); border: 1px solid var(--line); box-shadow: var(--shadow); opacity: 0; transform: translateY(-8px); pointer-events: none; } .site-header > .button { display: none; } .menu-toggle { display: inline-flex; } .hero { padding-top: var(--space-7xl); } .hero-visual { min-height: 460px; } .hero-photo-frame, .hero--image-left .hero-photo-frame { left: var(--space-3xl); right: 0; border-radius: 30px; } .vertical-note { display: none; } .component-preview-switcher { top: auto; right: var(--space-xl); bottom: var(--space-9xl); transform: none; border-right: 1px solid rgba(var(--line-rgb), 0.92); border-radius: 18px; } .component-preview-switcher.is-collapsed { transform: translateX(calc(100% - 42px)); } .services-showcase-panel { min-height: 520px; } .services-showcase-panel > picture { inset: 0 0 104px var(--space-4xl); border-radius: 30px; } .service-list-card { width: min(560px, 92%); } .approach-feature-board { min-height: 620px; } .approach-feature-board > picture { inset: 0 var(--space-3xl) 280px 0; border-radius: 30px; } .approach-promise-grid { width: min(560px, 94%); grid-template-columns: 1fr; } .approach-promise-grid article { padding: var(--space-2xl) var(--space-3xl); } .approach-promise-grid span { margin-bottom: var(--space-md); } }
+    @media (max-width: 520px) { .hero-actions { align-items: stretch; } .hero-actions .button, .hero-actions .button-secondary { width: 100%; } .hero-photo-frame, .hero--image-left .hero-photo-frame { inset: 0; } .hero-stat-card, .hero--image-left .hero-stat-card { left: var(--space-xl); right: auto; bottom: var(--space-xl); } .component-preview-switcher { right: var(--space-md); bottom: var(--space-8xl); max-width: calc(100vw - var(--space-3xl)); max-height: 46vh; overflow: auto; grid-template-columns: 1fr; } .component-preview-group { grid-template-columns: 62px 1fr; } .component-preview-switcher button { width: 32px; height: 32px; } .services-showcase-panel { min-height: 610px; } .services-showcase-panel > picture { inset: 0 0 260px; } .service-list-card { width: 100%; } .service-list-card article { grid-template-columns: 38px 1fr; gap: var(--space-lg); padding: var(--space-2xl); } .approach-feature-board { min-height: 700px; } .approach-feature-board > picture { inset: 0 0 380px; } .approach-promise-grid { width: 100%; } .process-timeline-list article { grid-template-columns: 1fr; padding: var(--space-3xl); } .faq-item button { font-size: var(--text-lg); } }
+  </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="image" href="assets/images/cleaner-wiping-table-hero-640.webp" type="image/webp" imagesrcset="assets/images/cleaner-wiping-table-hero-640.webp 640w, assets/images/cleaner-wiping-table-hero-960.webp 960w, assets/images/cleaner-wiping-table-hero-1200.webp 1200w" imagesizes="(max-width: 1080px) min(680px, calc(100vw - 28px)), 46vw" fetchpriority="high">
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,720&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,720&family=Inter:wght@400;500;600;700;800&family=Libre+Baskerville:wght@400;700&family=Lora:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="assets/css/style.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,720&family=Inter:wght@400;500;600;700;800&family=Libre+Baskerville:wght@400;700&family=Lora:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+  </noscript>
 </head>
 <body>
   <div class="site-header-wrap">
     <header class="site-header" aria-label="Site header">
       <a class="brand" href="#top" aria-label="Cleaners Demo home">
         <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
-  <circle cx="24" cy="24" r="22" fill="#dce9df"/>
-  <path d="M30.5 14.5C28.6 13.5 26.4 13 24 13c-7 0-12 5-12 11s5 11 12 11c2.7 0 5.1-.7 7.1-2" fill="none" stroke="#1d5c4d" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="24" cy="24" r="22" fill="var(--sage)"/>
+  <path d="M30.5 14.5C28.6 13.5 26.4 13 24 13c-7 0-12 5-12 11s5 11 12 11c2.7 0 5.1-.7 7.1-2" fill="none" stroke="var(--deep-green)" stroke-width="4" stroke-linecap="round"/>
   <path d="M34 15.5l1.35 3.2 3.15 1.25-3.15 1.25L34 24.5l-1.25-3.3-3.25-1.25 3.25-1.25L34 15.5z" fill="#f4cf79"/>
 </svg>
         <span>Cleaners Demo</span>
@@ -43,148 +280,114 @@
   </div>
 
   <main id="top">
-    <section class="hero" aria-label="Hero section">
-      <div class="hero-copy" data-reveal>
-        <p class="eyebrow">Friendly local cleaning service</p>
-        <h1>House cleaning services for homes, rentals and small workplaces.</h1>
-        <p class="hero-intro">Reliable regular cleaning, deep cleaning and rental handover cleaning, with clear communication, careful standards and a fully insured team you can trust.</p>
-
-        <div class="hero-actions">
-          <a class="button" href="#contact">Request a quote</a>
-          <a class="button-secondary" href="#services">View services</a>
-        </div>
-
-        <div class="mini-proof" aria-label="Trust points">
-          <span>Fully insured</span>
-          <span>Flexible visits</span>
-          <span>Friendly team</span>
+    <div class="component-preview-switcher" aria-label="Component variant switcher">
+      <button class="component-preview-toggle" type="button" aria-label="Collapse component controls" aria-expanded="true"></button>
+      <div class="component-preview-group">
+        <span class="component-preview-label">Palette</span>
+        <div class="component-preview-options">
+          <button type="button" data-theme-option="fresh" aria-pressed="true" aria-label="Fresh palette">1</button>
+          <button type="button" data-theme-option="coastal" aria-pressed="false" aria-label="Coastal palette">2</button>
+          <button type="button" data-theme-option="premium" aria-pressed="false" aria-label="Premium palette">3</button>
         </div>
       </div>
-
-      <div class="hero-visual" data-reveal>
-        <div class="hero-photo-frame">
-          <picture>
-            <source media="(min-width: 960px)" srcset="assets/images/cleaner-wiping-table-hero-1200.webp" type="image/webp">
-            <source media="(min-width: 520px)" srcset="assets/images/cleaner-wiping-table-hero-960.webp" type="image/webp">
-            <img src="assets/images/cleaner-wiping-table-hero-640.webp" alt="Professional house cleaner wiping a table during a regular home cleaning visit" width="1200" height="1800" fetchpriority="high" decoding="async" />
-          </picture>
+      <div class="component-preview-group">
+        <span class="component-preview-label">Fonts</span>
+        <div class="component-preview-options">
+          <button type="button" data-heading-font-option="classic" aria-pressed="true" aria-label="Fraunces heading font">1</button>
+          <button type="button" data-heading-font-option="elegant" aria-pressed="false" aria-label="Cormorant Garamond heading font">2</button>
+          <button type="button" data-heading-font-option="modern" aria-pressed="false" aria-label="Plus Jakarta Sans heading font">3</button>
+          <button type="button" data-heading-font-option="libre" aria-pressed="false" aria-label="Libre Baskerville heading font">4</button>
+          <button type="button" data-heading-font-option="instrument" aria-pressed="false" aria-label="Lora heading font">5</button>
         </div>
-        <div class="hero-stat-card" aria-label="Rating summary">
-          <strong>4.9/5</strong>
-          <span>Average rating from repeat home and rental cleaning clients.</span>
-        </div>
-        <div class="floating-spark" aria-hidden="true">*</div>
-        <div class="vertical-note">Consistent - calm - carefully handled</div>
       </div>
-    </section>
+      <div class="component-preview-group">
+        <span class="component-preview-label">Hero</span>
+        <div class="component-preview-options">
+          <button type="button" data-component-target="hero-slot" data-component-src="sections/hero/hero-01.html" aria-pressed="true" aria-label="Hero variant 1">1</button>
+          <button type="button" data-component-target="hero-slot" data-component-src="sections/hero/hero-02.html" aria-pressed="false" aria-label="Hero variant 2">2</button>
+        </div>
+      </div>
+      <div class="component-preview-group">
+        <span class="component-preview-label">Clean</span>
+        <div class="component-preview-options">
+          <button type="button" data-component-target="services-slot" data-component-src="sections/services/services-01.html" aria-pressed="true" aria-label="What we clean variant 1">1</button>
+          <button type="button" data-component-target="services-slot" data-component-src="sections/services/services-02.html" aria-pressed="false" aria-label="What we clean variant 2">2</button>
+        </div>
+      </div>
+      <div class="component-preview-group">
+        <span class="component-preview-label">Why</span>
+        <div class="component-preview-options">
+          <button type="button" data-component-target="approach-slot" data-component-src="sections/approach/approach-01.html" aria-pressed="true" aria-label="Why people stay variant 1">1</button>
+          <button type="button" data-component-target="approach-slot" data-component-src="sections/approach/approach-02.html" aria-pressed="false" aria-label="Why people stay variant 2">2</button>
+        </div>
+      </div>
+      <div class="component-preview-group">
+        <span class="component-preview-label">Steps</span>
+        <div class="component-preview-options">
+          <button type="button" data-component-target="process-slot" data-component-src="sections/process/process-01.html" aria-pressed="true" aria-label="How it works variant 1">1</button>
+          <button type="button" data-component-target="process-slot" data-component-src="sections/process/process-02.html" aria-pressed="false" aria-label="How it works variant 2">2</button>
+        </div>
+      </div>
+      <div class="component-preview-group">
+        <span class="component-preview-label">Reviews</span>
+        <div class="component-preview-options">
+          <button type="button" data-component-target="reviews-slot" data-component-src="sections/reviews/reviews-01.html" aria-pressed="true" aria-label="Reviews variant 1">1</button>
+          <button type="button" data-component-target="reviews-slot" data-component-src="sections/reviews/reviews-02.html" aria-pressed="false" aria-label="Reviews variant 2">2</button>
+        </div>
+      </div>
+      <div class="component-preview-group">
+        <span class="component-preview-label">FAQs</span>
+        <div class="component-preview-options">
+          <button type="button" data-component-target="faqs-slot" data-component-src="sections/faqs/faqs-01.html" aria-pressed="true" aria-label="FAQ variant 1">1</button>
+          <button type="button" data-component-target="faqs-slot" data-component-src="sections/faqs/faqs-02.html" aria-pressed="false" aria-label="FAQ variant 2">2</button>
+        </div>
+      </div>
+      <div class="component-preview-group">
+        <span class="component-preview-label">Config</span>
+        <div class="component-preview-options">
+          <button class="component-preview-save" type="button" data-save-config>Save</button>
+        </div>
+      </div>
+    </div>
+    <div id="hero-slot" data-include="sections/hero/hero-01.html"></div>
 
     <section class="trust-bar" aria-label="Service reassurance">
       <div class="trust-card" data-reveal>
         <div class="label">Designed around trust</div>
-        <p>Cleaning is personal. The experience should feel organised, respectful and reassuring from the first enquiry to the finished room.</p>
+        <p>Cleaning is personal. The experience should feel organised, respectful and reassuring from the first enquiry to the finished room, with clear expectations before anyone arrives.</p>
       </div>
 
       <div class="trust-points" data-reveal>
         <div class="trust-point">
+          <svg class="trust-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 6v6l4 2" />
+            <circle cx="12" cy="12" r="8" />
+          </svg>
           <strong>24h</strong>
-          <span>Typical reply time</span>
+          <span>Typical reply time for enquiries</span>
         </div>
         <div class="trust-point">
+          <svg class="trust-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 7l-9 10-5-5" />
+            <path d="M4 7.5V18a2 2 0 0 0 2 2h12" />
+          </svg>
           <strong>100%</strong>
           <span>Clear quotes before work</span>
         </div>
         <div class="trust-point">
+          <svg class="trust-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21s7-5.2 7-11a7 7 0 0 0-14 0c0 5.8 7 11 7 11z" />
+            <circle cx="12" cy="10" r="2.5" />
+          </svg>
           <strong>Local</strong>
           <span>Reliable, friendly team</span>
         </div>
       </div>
     </section>
 
-    <section id="services" class="services-wrap section">
-      <div class="container">
-        <div class="section-heading" data-reveal>
-          <div>
-            <p class="eyebrow">What we clean</p>
-            <h2>Choose the clean that fits your space.</h2>
-          </div>
-          <p>No confusing packages. Just the most common cleaning needs explained clearly, with a recommendation once we understand your home or workplace.</p>
-        </div>
+    <div id="services-slot" data-include="sections/services/services-01.html"></div>
 
-        <div class="service-grid">
-          <article class="service-card featured" data-reveal>
-            <picture>
-              <source media="(min-width: 960px)" srcset="assets/images/kitchen-cabinet-cleaning-featured-1200.webp" type="image/webp">
-              <source media="(min-width: 520px)" srcset="assets/images/kitchen-cabinet-cleaning-featured-960.webp" type="image/webp">
-              <img src="assets/images/kitchen-cabinet-cleaning-featured-640.webp" alt="Cleaner wiping kitchen cabinet handles as part of a regular house cleaning service" width="1200" height="1800" loading="lazy" decoding="async" />
-            </picture>
-            <span class="number">01</span>
-            <h3>Regular home cleaning</h3>
-            <p>Weekly or fortnightly visits to keep everyday spaces feeling calm, ordered and easy to live in.</p>
-            <a href="#contact">Ask about regular cleans -></a>
-          </article>
-
-          <article class="service-card" data-reveal>
-            <picture>
-              <source media="(min-width: 960px)" srcset="assets/images/cleaning-gloves-spray-sponge-1200.webp" type="image/webp">
-              <source media="(min-width: 520px)" srcset="assets/images/cleaning-gloves-spray-sponge-960.webp" type="image/webp">
-              <img src="assets/images/cleaning-gloves-spray-sponge-640.webp" alt="Cleaning gloves, spray bottle and sponge used for deep cleaning kitchens and bathrooms" width="900" height="600" loading="lazy" decoding="async" />
-            </picture>
-            <span class="number">02</span>
-            <h3>Deep cleaning</h3>
-            <p>More detailed cleaning for kitchens, bathrooms, high-touch areas and overlooked corners.</p>
-            <a href="#contact">Discuss a deep clean -></a>
-          </article>
-
-          <article class="service-card" data-reveal>
-            <picture>
-              <source media="(min-width: 960px)" srcset="assets/images/empty-rental-room-handover-1200.webp" type="image/webp">
-              <source media="(min-width: 520px)" srcset="assets/images/empty-rental-room-handover-960.webp" type="image/webp">
-              <img src="assets/images/empty-rental-room-handover-640.webp" alt="Bright empty rental room ready for handover cleaning before inspection" width="900" height="506" loading="lazy" decoding="async" />
-            </picture>
-            <span class="number">03</span>
-            <h3>Rental handovers</h3>
-            <p>Practical cleaning support for landlords, tenants and short-stay properties between guests.</p>
-            <a href="#contact">Plan a handover clean -></a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="approach" class="section">
-      <div class="container split-section">
-        <div class="image-collage" data-reveal>
-          <div class="collage-main">
-            <picture>
-              <source media="(min-width: 960px)" srcset="assets/images/cleaner-wiping-kitchen-counter-1200.webp" type="image/webp">
-              <source media="(min-width: 520px)" srcset="assets/images/cleaner-wiping-kitchen-counter-960.webp" type="image/webp">
-              <img src="assets/images/cleaner-wiping-kitchen-counter-640.webp" alt="Cleaner wiping a kitchen counter during a reliable home cleaning appointment" width="1000" height="667" loading="lazy" decoding="async" />
-            </picture>
-          </div>
-          <div class="collage-small">
-            <picture>
-              <source media="(min-width: 960px)" srcset="assets/images/kitchen-cabinet-cleaning-closeup-1200.webp" type="image/webp">
-              <source media="(min-width: 520px)" srcset="assets/images/kitchen-cabinet-cleaning-closeup-960.webp" type="image/webp">
-              <img src="assets/images/kitchen-cabinet-cleaning-closeup-640.webp" alt="Close-up of kitchen cabinet handles being wiped during detailed cleaning" width="700" height="1050" loading="lazy" decoding="async" />
-            </picture>
-          </div>
-        </div>
-
-        <div data-reveal>
-          <p class="eyebrow">Why people stay with us</p>
-          <h2>Cleaning is personal. That is why reliability matters.</h2>
-          <p class="hero-intro">You are not only booking a tidy room. You are trusting someone with your home, your keys and your routine. The cleaning service is designed around consistency, clear expectations and respectful people.</p>
-
-          <ul class="approach-list">
-            <li>The same cleaner wherever possible, so your preferences are remembered.</li>
-            <li>Simple checklists for regular visits and specialist cleans.</li>
-            <li>Clear communication before, during and after your first booking.</li>
-            <li>Eco-conscious product options available on request.</li>
-          </ul>
-
-          <a class="button" href="#contact">Start with a quick enquiry</a>
-        </div>
-      </div>
-    </section>
+    <div id="approach-slot" data-include="sections/approach/approach-01.html"></div>
 
     <section id="service-area" class="service-area-section section">
       <div class="container service-area-wrap">
@@ -200,39 +403,7 @@
       </div>
     </section>
 
-    <section id="process" class="process-section section">
-      <div class="container">
-        <div class="section-heading" data-reveal>
-          <div>
-            <p class="eyebrow">How it works</p>
-            <h2>A simple way to book a better clean.</h2>
-          </div>
-          <p>The cleaning booking process is intentionally short. No overcomplicated booking maze, no unclear extras, no pressure.</p>
-        </div>
-
-        <div class="process-grid">
-          <article class="process-step" data-reveal>
-            <div><span>01</span><h3>Send an enquiry</h3></div>
-            <p>Tell us what needs cleaning and how often you need help.</p>
-          </article>
-
-          <article class="process-step" data-reveal>
-            <div><span>02</span><h3>Get a recommendation</h3></div>
-            <p>We suggest the right service, timing and next step.</p>
-          </article>
-
-          <article class="process-step" data-reveal>
-            <div><span>03</span><h3>Confirm the details</h3></div>
-            <p>We agree access, priorities, products and any special notes.</p>
-          </article>
-
-          <article class="process-step" data-reveal>
-            <div><span>04</span><h3>Enjoy the calm</h3></div>
-            <p>Your space is cleaned carefully, respectfully and reliably.</p>
-          </article>
-        </div>
-      </div>
-    </section>
+    <div id="process-slot" data-include="sections/process/process-01.html"></div>
 
     <section id="blog" class="blog-section section">
       <div class="container">
@@ -338,56 +509,9 @@
       </div>
     </section>
 
-    <section id="reviews" class="section">
-      <div class="container testimonial-layout">
-        <article class="quote-card" data-reveal>
-          <blockquote>"They remembered the small things without us having to ask every week. That made the biggest difference."</blockquote>
-          <cite>- Regular home cleaning client</cite>
-        </article>
+    <div id="reviews-slot" data-include="sections/reviews/reviews-01.html"></div>
 
-        <div class="review-stack" data-reveal>
-          <article class="review-mini">
-            <p>"The first clean was thorough, but the communication was what really stood out. We knew exactly what to expect."</p>
-            <strong>Deep clean client</strong>
-          </article>
-          <article class="review-mini">
-            <p>"Reliable, tidy and sensible. Perfect for getting the rental ready between guests."</p>
-            <strong>Property owner</strong>
-          </article>
-          <article class="review-mini">
-            <p>"It feels less like hiring a cleaner and more like having a proper system for keeping the house under control."</p>
-            <strong>Busy household</strong>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="faqs" class="faq-section section">
-      <div class="container">
-        <div class="section-heading" data-reveal>
-          <div>
-            <p class="eyebrow">Questions</p>
-            <h2>House cleaning questions people ask before booking.</h2>
-          </div>
-          <p>Clear answers help customers choose the right cleaning service before sending an enquiry.</p>
-        </div>
-
-        <div class="faq-grid">
-          <article class="faq-item" data-reveal>
-            <h3>Do you offer regular house cleaning?</h3>
-            <p>Yes. Regular cleaning can be arranged weekly or fortnightly depending on availability, the size of the home and the level of upkeep needed.</p>
-          </article>
-          <article class="faq-item" data-reveal>
-            <h3>What is included in a deep clean?</h3>
-            <p>A deep clean focuses on more detailed areas such as kitchens, bathrooms, high-touch surfaces, skirting boards and corners that are often missed in a standard visit.</p>
-          </article>
-          <article class="faq-item" data-reveal>
-            <h3>Can you help with rental handover cleaning?</h3>
-            <p>Yes. Rental handover cleaning is suitable for landlords, tenants and short-stay property owners who need a practical clean before inspection or guest arrival.</p>
-          </article>
-        </div>
-      </div>
-    </section>
+    <div id="faqs-slot" data-include="sections/faqs/faqs-01.html"></div>
 
     <section id="contact" class="contact-section">
       <div class="container contact-wrap">
@@ -440,8 +564,8 @@
     <div class="footer-inner">
       <a class="brand" href="#top">
         <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
-  <circle cx="24" cy="24" r="22" fill="#dce9df"/>
-  <path d="M30.5 14.5C28.6 13.5 26.4 13 24 13c-7 0-12 5-12 11s5 11 12 11c2.7 0 5.1-.7 7.1-2" fill="none" stroke="#1d5c4d" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="24" cy="24" r="22" fill="var(--sage)"/>
+  <path d="M30.5 14.5C28.6 13.5 26.4 13 24 13c-7 0-12 5-12 11s5 11 12 11c2.7 0 5.1-.7 7.1-2" fill="none" stroke="var(--deep-green)" stroke-width="4" stroke-linecap="round"/>
   <path d="M34 15.5l1.35 3.2 3.15 1.25-3.15 1.25L34 24.5l-1.25-3.3-3.25-1.25 3.25-1.25L34 15.5z" fill="#f4cf79"/>
 </svg>
         <span>Cleaners Demo</span>

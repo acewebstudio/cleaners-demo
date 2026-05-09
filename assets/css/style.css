@@ -709,8 +709,8 @@ button.button {
       180deg,
       rgba(var(--shadow-rgb), 0.08) 0%,
       rgba(var(--shadow-rgb), 0.16) 30%,
-      rgba(var(--shadow-rgb), 0.58) 68%,
-      rgba(var(--shadow-rgb), 0.88) 100%
+      rgba(var(--shadow-rgb), 0.64) 68%,
+      rgba(var(--shadow-rgb), 0.94) 100%
     );
   pointer-events: none;
 }
@@ -720,14 +720,30 @@ button.button {
   z-index: 2;
 }
 
-.service-card .number {
+.service-card .service-icon {
   position: absolute;
   top: var(--space-3xl);
   left: var(--space-4xl);
   z-index: 2;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
   color: rgba(255, 255, 255, 0.92);
-  font-weight: 900;
-  letter-spacing: -0.03em;
+  backdrop-filter: blur(10px);
+}
+
+.service-card .service-icon svg {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .service-card h3,

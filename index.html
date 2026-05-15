@@ -270,6 +270,7 @@
 
       <nav class="main-nav" aria-label="Main navigation">
         <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
         <a href="#approach">Why us</a>
         <a href="#service-area">Area</a>
         <a href="#process">How it works</a>
@@ -348,10 +349,18 @@
         </div>
       </div>
       <div class="component-preview-group">
+        <span class="component-preview-label">Work</span>
+        <div class="component-preview-options">
+          <button type="button" data-component-target="work-slot" data-component-src="sections/work/work-01.html" aria-pressed="true" aria-label="Our work variant 1">1</button>
+          <button type="button" data-component-target="work-slot" data-component-src="sections/work/work-02.html" aria-pressed="false" aria-label="Our work variant 2">2</button>
+        </div>
+      </div>
+      <div class="component-preview-group">
         <span class="component-preview-label">Show</span>
         <div class="component-preview-options component-visibility-options">
           <button class="section-visibility-toggle" type="button" data-section-toggle="faqs-slot" aria-pressed="true">FAQ</button>
           <button class="section-visibility-toggle" type="button" data-section-toggle="service-area" aria-pressed="true">Area</button>
+          <button class="section-visibility-toggle" type="button" data-section-toggle="pricing" aria-pressed="true">Price</button>
           <button class="section-visibility-toggle" type="button" data-section-toggle="work-slot" aria-pressed="true">Work</button>
           <button class="section-visibility-toggle" type="button" data-section-toggle="blog" aria-pressed="true">Blog</button>
         </div>
@@ -367,8 +376,8 @@
 
     <section class="trust-bar" aria-label="Service reassurance">
       <div class="trust-card" data-reveal>
-        <div class="label">Designed around trust</div>
-        <p>Cleaning is personal. The experience should feel organised, respectful and reassuring from the first enquiry to the finished room, with clear expectations before anyone arrives.</p>
+        <div class="label">About Cleaners Demo</div>
+        <p>We are a local cleaning team helping homes, landlords and small workplaces stay fresh, organised and ready to use. Our core values are trust, clear communication, respectful service and careful attention to the details that make a clean feel properly finished.</p>
       </div>
 
       <div class="trust-points" data-reveal>
@@ -400,6 +409,67 @@
     </section>
 
     <div id="services-slot" data-include="sections/services/services-01.html" data-alt-section></div>
+
+    <section id="pricing" class="pricing-section section" data-alt-section>
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <div>
+            <p class="eyebrow">Simple hourly pricing</p>
+            <h2>Cleaning rates</h2>
+          </div>
+          <p>Clear guide prices help customers choose the right service before they enquire. Final quotes depend on access, condition and the amount of cleaning needed.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="pricing-card" data-reveal>
+            <span class="pricing-tag">Most booked</span>
+            <h3>House cleaning</h3>
+            <p>Regular weekly, fortnightly or one-off domestic cleaning for kitchens, bathrooms, living spaces and bedrooms.</p>
+            <div class="pricing-rate">
+              <strong>$35</strong>
+              <span>per cleaner / hour</span>
+            </div>
+            <ul>
+              <li>General room cleaning</li>
+              <li>Kitchen and bathroom surfaces</li>
+              <li>Vacuuming and mopping</li>
+            </ul>
+          </article>
+
+          <article class="pricing-card pricing-card-featured" data-reveal>
+            <span class="pricing-tag">Detailed clean</span>
+            <h3>End of tenancy</h3>
+            <p>Deep cleaning for move-outs, rental handovers and inspection-ready properties that need extra detail.</p>
+            <div class="pricing-rate">
+              <strong>$45</strong>
+              <span>per cleaner / hour</span>
+            </div>
+            <ul>
+              <li>Inside cupboards and appliances</li>
+              <li>Bathrooms, kitchens and skirting boards</li>
+              <li>Best for landlord or agent handovers</li>
+            </ul>
+          </article>
+
+          <article class="pricing-card" data-reveal>
+            <span class="pricing-tag">Workplaces</span>
+            <h3>Commercial cleaning</h3>
+            <p>Reliable cleaning for offices, studios, salons and small workplaces, scheduled around opening hours.</p>
+            <div class="pricing-rate">
+              <strong>$40</strong>
+              <span>per cleaner / hour</span>
+            </div>
+            <ul>
+              <li>Desks and shared surfaces</li>
+              <li>Kitchenette and washroom upkeep</li>
+              <li>Flexible repeat schedules</li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="pricing-note" data-reveal>Minimum booking may apply. Supplies, parking and specialist tasks can affect the final quote.</p>
+      </div>
+    </section>
 
     <div id="reviews-slot" data-include="sections/reviews/reviews-01.html" data-alt-section></div>
 
@@ -542,15 +612,59 @@
 
   <footer class="footer">
     <div class="footer-inner">
-      <a class="brand" href="#top">
-        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
   <circle cx="24" cy="24" r="22" fill="var(--sage)"/>
   <path d="M30.5 14.5C28.6 13.5 26.4 13 24 13c-7 0-12 5-12 11s5 11 12 11c2.7 0 5.1-.7 7.1-2" fill="none" stroke="var(--deep-green)" stroke-width="4" stroke-linecap="round"/>
   <path d="M34 15.5l1.35 3.2 3.15 1.25-3.15 1.25L34 24.5l-1.25-3.3-3.25-1.25 3.25-1.25L34 15.5z" fill="#f4cf79"/>
 </svg>
-        <span>Cleaners Demo</span>
-      </a>
-      <span>House cleaning services concept - photography placeholders via Pexels</span>
+          <span>Cleaners Demo</span>
+        </a>
+        <p>Reliable house cleaning, end-of-tenancy cleaning and small workplace cleaning with clear hourly pricing.</p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="#contact" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 8h2.5V4.5H14c-3 0-4.8 1.8-4.8 4.7V12H6v3.5h3.2V21H13v-5.5h3.1l.5-3.5H13V9.4c0-.9.4-1.4 1-1.4z" />
+            </svg>
+          </a>
+          <a href="#contact" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4" y="4" width="16" height="16" rx="5" />
+              <circle cx="12" cy="12" r="3.5" />
+              <circle cx="16.8" cy="7.2" r="0.8" />
+            </svg>
+          </a>
+          <a href="#contact" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6.8 9.6V20H4V9.6h2.8zM5.4 4a1.6 1.6 0 1 1 0 3.2A1.6 1.6 0 0 1 5.4 4zM10 9.6h2.7V11c.5-.9 1.6-1.7 3.2-1.7 2.4 0 4.1 1.6 4.1 4.8V20h-2.8v-5.5c0-1.7-.7-2.7-2.1-2.7-1.5 0-2.3 1.1-2.3 2.8V20H10V9.6z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-contact">
+        <h2>Contact</h2>
+        <address>
+          <a href="tel:+13035550184">(303) 555-0184</a>
+          <a href="mailto:hello@cleanersdemo.com">hello@cleanersdemo.com</a>
+          <span>Denver, CO</span>
+        </address>
+      </div>
+
+      <nav class="footer-menu" aria-label="Footer navigation">
+        <h2>Menu</h2>
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#work">Our work</a>
+        <a href="#faqs">FAQs</a>
+        <a href="#contact">Request a quote</a>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; <span data-current-year>2026</span> Cleaners Demo. All rights reserved.</span>
+      <span>Photography placeholders via Pexels.</span>
     </div>
   </footer>
 

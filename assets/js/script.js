@@ -1,6 +1,8 @@
 // Cleaners Demo - static preview interactions
 
 let revealObserver;
+let activeGalleryItems = [];
+let activeGalleryIndex = 0;
 const previewConfigKey = 'cleaners-preview-config';
 const componentUrlKeys = {
   'hero-slot': 'hero',
@@ -8,6 +10,7 @@ const componentUrlKeys = {
   'approach-slot': 'why',
   'process-slot': 'steps',
   'reviews-slot': 'reviews',
+  'work-slot': 'work',
   'faqs-slot': 'faq',
 };
 
@@ -33,6 +36,10 @@ const componentSources = {
     1: 'sections/reviews/reviews-01.html',
     2: 'sections/reviews/reviews-02.html',
   },
+  work: {
+    1: 'sections/work/work-01.html',
+    2: 'sections/work/work-02.html',
+  },
   faq: {
     1: 'sections/faqs/faqs-01.html',
     2: 'sections/faqs/faqs-02.html',
@@ -51,6 +58,10 @@ const sectionVisibilityTargets = {
   'work-slot': {
     urlKey: 'work',
     navIds: ['work'],
+  },
+  pricing: {
+    urlKey: 'pricing',
+    navIds: ['pricing'],
   },
   blog: {
     urlKey: 'blog',
@@ -145,6 +156,7 @@ const loadInclude = async (slot, source = slot.dataset.include) => {
   revealWithin(slot, true);
   setupFaqs(slot);
   setupWorkCarousels(slot);
+  setupSmoothAnchors(slot);
 };
 
 const loadIncludes = async () => {
@@ -187,7 +199,7 @@ const replaySectionReveal = (hash) => {
     sectionRevealItems.forEach((item, index) => {
       window.setTimeout(() => {
         item.classList.add('is-visible');
-      }, index * 70);
+      }, index * 45);
     });
   }, 280);
 };
@@ -201,7 +213,7 @@ const revealWithin = (root = document, forceVisible = false) => {
   if (forceVisible) {
     window.requestAnimationFrame(() => {
       revealItems.forEach((item, index) => {
-        window.setTimeout(() => item.classList.add('is-visible'), index * 70);
+        window.setTimeout(() => item.classList.add('is-visible'), index * 45);
       });
     });
     return;
@@ -240,8 +252,27 @@ const setupMenu = () => {
     link.addEventListener('click', () => {
       document.body.classList.remove('menu-open');
       if (menuToggle) menuToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+};
 
-      replaySectionReveal(link.hash);
+const setupSmoothAnchors = (root = document) => {
+  root.querySelectorAll('a[href^="#"]').forEach(link => {
+    if (link.dataset.smoothReady === 'true') return;
+
+    link.dataset.smoothReady = 'true';
+    link.addEventListener('click', (event) => {
+      const hash = link.getAttribute('href');
+      if (!hash || hash === '#') return;
+
+      const target = document.getElementById(hash.slice(1));
+      if (!target) return;
+
+      event.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.history.pushState({}, '', hash);
+
+      window.setTimeout(() => replaySectionReveal(hash), 360);
     });
   });
 };
@@ -465,6 +496,12 @@ const setupForm = () => {
   });
 };
 
+const setupCurrentYear = () => {
+  document.querySelectorAll('[data-current-year]').forEach(item => {
+    item.textContent = String(new Date().getFullYear());
+  });
+};
+
 const setupFaqs = (root = document) => {
   root.querySelectorAll('.faq-item button').forEach(button => {
     if (button.dataset.faqReady === 'true') return;
@@ -483,7 +520,96 @@ const setupFaqs = (root = document) => {
   });
 };
 
+const ensureGalleryModal = () => {
+  let modal = document.querySelector('[data-gallery-modal]');
+  if (modal) return modal;
+
+  modal = document.createElement('div');
+  modal.className = 'gallery-modal';
+  modal.dataset.galleryModal = 'true';
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-modal', 'true');
+  modal.setAttribute('aria-label', 'Gallery image preview');
+  modal.hidden = true;
+  modal.innerHTML = `
+    <div class="gallery-modal-dialog" role="document">
+      <button class="gallery-modal-close" type="button" aria-label="Close gallery preview">&times;</button>
+      <button class="gallery-modal-nav gallery-modal-prev" type="button" aria-label="Previous gallery image">&lsaquo;</button>
+      <button class="gallery-modal-nav gallery-modal-next" type="button" aria-label="Next gallery image">&rsaquo;</button>
+      <img class="gallery-modal-image" src="" alt="">
+      <p class="gallery-modal-caption"></p>
+    </div>
+  `;
+
+  document.body.appendChild(modal);
+
+  const closeModal = () => {
+    modal.classList.remove('is-open');
+    document.body.classList.remove('gallery-open');
+
+    window.setTimeout(() => {
+      if (!modal.classList.contains('is-open')) {
+        modal.hidden = true;
+        modal.querySelector('.gallery-modal-image').src = '';
+      }
+    }, 180);
+  };
+
+  const showGalleryItem = (index) => {
+    if (!activeGalleryItems.length) return;
+
+    activeGalleryIndex = (index + activeGalleryItems.length) % activeGalleryItems.length;
+    const item = activeGalleryItems[activeGalleryIndex];
+    const modalImage = modal.querySelector('.gallery-modal-image');
+    const modalCaption = modal.querySelector('.gallery-modal-caption');
+
+    modalImage.src = item.dataset.galleryFull;
+    modalImage.alt = item.dataset.galleryAlt || '';
+    modalCaption.textContent = item.dataset.galleryCaption || '';
+  };
+
+  modal.querySelector('.gallery-modal-close').addEventListener('click', closeModal);
+  modal.querySelector('.gallery-modal-prev').addEventListener('click', () => showGalleryItem(activeGalleryIndex - 1));
+  modal.querySelector('.gallery-modal-next').addEventListener('click', () => showGalleryItem(activeGalleryIndex + 1));
+  modal.addEventListener('click', (event) => {
+    if (event.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (!modal.classList.contains('is-open')) return;
+    if (event.key === 'Escape') closeModal();
+    if (event.key === 'ArrowLeft') showGalleryItem(activeGalleryIndex - 1);
+    if (event.key === 'ArrowRight') showGalleryItem(activeGalleryIndex + 1);
+  });
+
+  modal.closeGallery = closeModal;
+  modal.showGalleryItem = showGalleryItem;
+  return modal;
+};
+
 const setupWorkCarousels = (root = document) => {
+  root.querySelectorAll('[data-work-gallery]').forEach(gallery => {
+    if (gallery.dataset.galleryReady === 'true') return;
+
+    const modal = ensureGalleryModal();
+    const modalClose = modal.querySelector('.gallery-modal-close');
+
+    gallery.dataset.galleryReady = 'true';
+
+    gallery.querySelectorAll('[data-gallery-full]').forEach((button, index) => {
+      button.addEventListener('click', () => {
+        activeGalleryItems = [...gallery.querySelectorAll('[data-gallery-full]')];
+        modal.showGalleryItem(index);
+        modal.hidden = false;
+        document.body.classList.add('gallery-open');
+
+        window.requestAnimationFrame(() => {
+          modal.classList.add('is-open');
+          modalClose.focus();
+        });
+      });
+    });
+  });
+
   root.querySelectorAll('[data-work-carousel]').forEach(carousel => {
     if (carousel.dataset.carouselReady === 'true') return;
 
@@ -492,28 +618,104 @@ const setupWorkCarousels = (root = document) => {
     const nextButton = carousel.querySelector('[data-work-carousel-next]');
     if (!track || !previousButton || !nextButton) return;
 
-    carousel.dataset.carouselReady = 'true';
+    const originalSlides = [...track.children];
+    const cloneCount = Math.min(3, originalSlides.length);
+    const galleryTriggers = [...track.querySelectorAll('[data-gallery-full]')];
+    let activeIndex = 0;
+    let autoTimer;
 
-    const scrollByCard = (direction) => {
+    originalSlides.slice(0, cloneCount).forEach(slide => {
+      const clone = slide.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      track.appendChild(clone);
+    });
+
+    const getStepSize = () => {
       const card = track.querySelector('.work-card');
-      if (!card) return;
+      if (!card) return 0;
 
       const styles = window.getComputedStyle(track);
       const gap = parseFloat(styles.columnGap || styles.gap || '0') || 0;
-      track.scrollBy({
-        left: direction * (card.getBoundingClientRect().width + gap),
-        behavior: 'smooth',
-      });
+      return card.getBoundingClientRect().width + gap;
     };
 
-    previousButton.addEventListener('click', () => scrollByCard(-1));
-    nextButton.addEventListener('click', () => scrollByCard(1));
+    const setIndex = (index, animated = true) => {
+      activeIndex = index;
+      track.style.transition = animated ? '' : 'none';
+      track.style.transform = `translateX(${-getStepSize() * activeIndex}px)`;
+
+      if (!animated) {
+        track.getBoundingClientRect();
+        track.style.transition = '';
+      }
+    };
+
+    const move = (direction) => {
+      setIndex(activeIndex + direction);
+    };
+
+    const startAuto = () => {
+      window.clearInterval(autoTimer);
+      autoTimer = window.setInterval(() => {
+        if (!document.body.contains(carousel)) {
+          window.clearInterval(autoTimer);
+          return;
+        }
+
+        if (document.body.classList.contains('gallery-open')) return;
+
+        move(1);
+      }, 4200);
+    };
+
+    carousel.dataset.carouselReady = 'true';
+    setIndex(0, false);
+    startAuto();
+
+    if (galleryTriggers.length) {
+      const modal = ensureGalleryModal();
+      const modalClose = modal.querySelector('.gallery-modal-close');
+
+      galleryTriggers.forEach((button, index) => {
+        button.addEventListener('click', () => {
+          activeGalleryItems = galleryTriggers;
+          modal.showGalleryItem(index);
+          modal.hidden = false;
+          document.body.classList.add('gallery-open');
+
+          window.requestAnimationFrame(() => {
+            modal.classList.add('is-open');
+            modalClose.focus();
+          });
+        });
+      });
+    }
+
+    track.addEventListener('transitionend', () => {
+      if (activeIndex >= originalSlides.length) {
+        setIndex(0, false);
+      }
+    });
+
+    previousButton.addEventListener('click', () => {
+      if (activeIndex <= 0) setIndex(originalSlides.length, false);
+      move(-1);
+      startAuto();
+    });
+
+    nextButton.addEventListener('click', () => {
+      move(1);
+      startAuto();
+    });
+
+    window.addEventListener('resize', () => setIndex(activeIndex, false));
   });
 };
 
 const init = async () => {
   await loadIncludes();
   setupMenu();
+  setupSmoothAnchors();
   setupComponentSwitchers();
   setupThemeSwitcher();
   setupHeadingFontSwitcher();
@@ -522,6 +724,7 @@ const init = async () => {
   setupSaveConfig();
   setupMobileCta();
   setupForm();
+  setupCurrentYear();
   setupFaqs();
   setupWorkCarousels();
   syncSectionBackgrounds();

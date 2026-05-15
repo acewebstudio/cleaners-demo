@@ -27,6 +27,7 @@ const componentSources = {
   steps: {
     1: 'sections/process/process-01.html',
     2: 'sections/process/process-02.html',
+    3: 'sections/process/process-03.html',
   },
   reviews: {
     1: 'sections/reviews/reviews-01.html',
@@ -35,6 +36,25 @@ const componentSources = {
   faq: {
     1: 'sections/faqs/faqs-01.html',
     2: 'sections/faqs/faqs-02.html',
+  },
+};
+
+const sectionVisibilityTargets = {
+  'faqs-slot': {
+    urlKey: 'faq',
+    navIds: ['faqs'],
+  },
+  'service-area': {
+    urlKey: 'area',
+    navIds: ['service-area'],
+  },
+  'work-slot': {
+    urlKey: 'work',
+    navIds: ['work'],
+  },
+  blog: {
+    urlKey: 'blog',
+    navIds: ['blog'],
   },
 };
 
@@ -49,6 +69,9 @@ const getSavedConfig = () => {
 const getUrlConfig = () => {
   const params = new URLSearchParams(window.location.search);
   const components = {};
+  const hiddenSections = params.get('hide')
+    ?.split(',')
+    .filter(sectionId => sectionVisibilityTargets[sectionId]);
 
   Object.entries(componentUrlKeys).forEach(([slotId, urlKey]) => {
     const value = params.get(urlKey);
@@ -61,6 +84,7 @@ const getUrlConfig = () => {
     headingFont: params.get('font') || undefined,
     dockCollapsed: params.has('dock') ? params.get('dock') === 'closed' : undefined,
     components,
+    hiddenSections,
   };
 };
 
@@ -75,6 +99,7 @@ const getActiveConfig = () => {
       ...(savedConfig.components || {}),
       ...(urlConfig.components || {}),
     },
+    hiddenSections: urlConfig.hiddenSections || savedConfig.hiddenSections || [],
   };
 };
 
@@ -97,6 +122,10 @@ const updateShareUrl = (config) => {
     if (urlKey && variantNumber) params.set(urlKey, variantNumber);
   });
 
+  if (config.hiddenSections?.length) {
+    params.set('hide', config.hiddenSections.join(','));
+  }
+
   const url = `${window.location.pathname}?${params.toString()}${window.location.hash}`;
   window.history.replaceState({}, '', url);
 };
@@ -115,6 +144,7 @@ const loadInclude = async (slot, source = slot.dataset.include) => {
   slot.dataset.currentInclude = source;
   revealWithin(slot, true);
   setupFaqs(slot);
+  setupWorkCarousels(slot);
 };
 
 const loadIncludes = async () => {
@@ -125,6 +155,17 @@ const loadIncludes = async () => {
     const savedSource = savedConfig.components?.[slot.id];
     return loadInclude(slot, savedSource || slot.dataset.include);
   }));
+};
+
+const syncSectionBackgrounds = () => {
+  const sections = [...document.querySelectorAll('[data-alt-section]')]
+    .filter(section => !section.hidden);
+
+  sections.forEach((section, index) => {
+    const isWarm = index % 2 === 0;
+    section.classList.toggle('section-bg-warm', isWarm);
+    section.classList.toggle('section-bg-base', !isWarm);
+  });
 };
 
 const replaySectionReveal = (hash) => {
@@ -298,6 +339,56 @@ const setupDockToggle = () => {
   });
 };
 
+const getHiddenSections = () => (
+  [...document.querySelectorAll('[data-section-toggle][aria-pressed="false"]')]
+    .map(button => button.dataset.sectionToggle)
+    .filter(Boolean)
+);
+
+const setSectionVisibility = (sectionId, visible) => {
+  const target = document.getElementById(sectionId);
+  if (target) target.hidden = !visible;
+
+  const navIds = sectionVisibilityTargets[sectionId]?.navIds || [sectionId];
+  navIds.forEach(navId => {
+    document
+      .querySelectorAll(`.main-nav a[href="#${navId}"]`)
+      .forEach(link => {
+        link.hidden = !visible;
+      });
+  });
+
+  syncSectionBackgrounds();
+};
+
+const setupSectionVisibilityToggles = () => {
+  const savedConfig = getActiveConfig();
+  const hiddenSections = new Set(savedConfig.hiddenSections || []);
+
+  document.querySelectorAll('[data-section-toggle]').forEach(button => {
+    const sectionId = button.dataset.sectionToggle;
+    if (!sectionVisibilityTargets[sectionId]) return;
+
+    const isVisible = !hiddenSections.has(sectionId);
+    button.setAttribute('aria-pressed', String(isVisible));
+    button.setAttribute(
+      'aria-label',
+      `${isVisible ? 'Hide' : 'Show'} ${button.textContent.trim()} section`
+    );
+    setSectionVisibility(sectionId, isVisible);
+
+    button.addEventListener('click', () => {
+      const nextVisible = button.getAttribute('aria-pressed') !== 'true';
+      button.setAttribute('aria-pressed', String(nextVisible));
+      button.setAttribute(
+        'aria-label',
+        `${nextVisible ? 'Hide' : 'Show'} ${button.textContent.trim()} section`
+      );
+      setSectionVisibility(sectionId, nextVisible);
+    });
+  });
+};
+
 const savePreviewConfig = () => {
   const components = {};
 
@@ -309,9 +400,12 @@ const savePreviewConfig = () => {
     theme: document.body.dataset.theme || 'fresh',
     headingFont: document.body.dataset.headingFont || 'classic',
     dockCollapsed: document.querySelector('.component-preview-switcher')?.classList.contains('is-collapsed') || false,
+    hiddenSections: getHiddenSections(),
     components,
     savedAt: new Date().toISOString(),
   };
+
+  syncSectionBackgrounds();
 
   localStorage.setItem(previewConfigKey, JSON.stringify(config));
   localStorage.setItem('preview-theme', config.theme);
@@ -389,6 +483,34 @@ const setupFaqs = (root = document) => {
   });
 };
 
+const setupWorkCarousels = (root = document) => {
+  root.querySelectorAll('[data-work-carousel]').forEach(carousel => {
+    if (carousel.dataset.carouselReady === 'true') return;
+
+    const track = carousel.querySelector('.work-carousel-track');
+    const previousButton = carousel.querySelector('[data-work-carousel-prev]');
+    const nextButton = carousel.querySelector('[data-work-carousel-next]');
+    if (!track || !previousButton || !nextButton) return;
+
+    carousel.dataset.carouselReady = 'true';
+
+    const scrollByCard = (direction) => {
+      const card = track.querySelector('.work-card');
+      if (!card) return;
+
+      const styles = window.getComputedStyle(track);
+      const gap = parseFloat(styles.columnGap || styles.gap || '0') || 0;
+      track.scrollBy({
+        left: direction * (card.getBoundingClientRect().width + gap),
+        behavior: 'smooth',
+      });
+    };
+
+    previousButton.addEventListener('click', () => scrollByCard(-1));
+    nextButton.addEventListener('click', () => scrollByCard(1));
+  });
+};
+
 const init = async () => {
   await loadIncludes();
   setupMenu();
@@ -396,10 +518,13 @@ const init = async () => {
   setupThemeSwitcher();
   setupHeadingFontSwitcher();
   setupDockToggle();
+  setupSectionVisibilityToggles();
   setupSaveConfig();
   setupMobileCta();
   setupForm();
   setupFaqs();
+  setupWorkCarousels();
+  syncSectionBackgrounds();
   revealWithin(document);
 };
 
